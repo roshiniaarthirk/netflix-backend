@@ -6,6 +6,12 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
+// ✅ HOME ROUTE
+app.get("/", (req, res) => {
+  res.send("Backend is working 🚀");
+});
+
+// LOGIN API
 app.post("/login", (req, res) => {
   const { email, password } = req.body;
 
@@ -16,5 +22,4 @@ app.post("/login", (req, res) => {
   }
 });
 
-// ❌ DO NOT use app.listen in Vercel
 module.exports = app;
