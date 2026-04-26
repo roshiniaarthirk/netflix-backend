@@ -6,25 +6,15 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-// test route
-app.get("/", (req, res) => {
-  res.send("Backend running 🚀");
-});
-
-// login API
 app.post("/login", (req, res) => {
   const { email, password } = req.body;
 
   if (email === "admin@gmail.com" && password === "123") {
-    return res.json({ success: true });
+    res.json({ success: true });
+  } else {
+    res.json({ success: false, message: "Invalid credentials" });
   }
-
-  return res.json({
-    success: false,
-    message: "Invalid credentials",
-  });
 });
 
-app.listen(5000, () => {
-  console.log("Server running on port 5000");
-});
+// ❌ DO NOT use app.listen in Vercel
+module.exports = app;
